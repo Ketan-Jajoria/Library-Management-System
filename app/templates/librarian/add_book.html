@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Add New Book</h2>
+
+    <form method="POST" action="{{ url_for('librarian.add_book') }}">
+        <div class="mb-3">
+            <label for="title" class="form-label">Book Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="author" class="form-label">Author</label>
+            <input type="text" class="form-control" id="author" name="author" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="isbn" class="form-label">ISBN</label>
+            <input type="text" class="form-control" id="isbn" name="isbn" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Add Book</button>
+        <a href="{{ url_for('librarian.manage_books') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

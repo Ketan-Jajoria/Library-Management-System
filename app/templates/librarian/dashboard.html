@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Librarian Dashboard</h2>
+
+    <!-- Stats Section -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Total Books</h5>
+                    <p class="display-6">{{ total_books }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Pending Reservations</h5>
+                    <p class="display-6">{{ pending_reservations }}</p>
+                    {% if pending_reservations > 0 %}
+                        <a href="{{ url_for('librarian.manage_reservations') }}" class="btn btn-warning btn-sm mt-2">
+                            Review Reservations
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Borrowed Books</h5>
+                    <p class="display-6">{{ borrowed_books }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Logs -->
+    <div class="mt-4">
+        <h4>Recent Activity</h4>
+        {% if logs %}
+            <ul class="list-group">
+                {% for log in logs %}
+                    <li class="list-group-item">
+                        {{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} — {{ log.action }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No recent activity.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

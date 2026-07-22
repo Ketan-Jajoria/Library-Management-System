@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Manage Issues{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Manage Issues (Borrowed Books)</h2>
+
+    {% if issues %}
+        <div class="table-responsive shadow-sm">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issued At</th>
+                        <th>Due Date</th>
+                        <th>Returned At</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for issue in issues %}
+                    <tr>
+                        <td>{{ issue.id }}</td>
+                        <td>{{ issue.book.title }}</td>
+                        <td>{{ issue.student.username }}</td>
+                        <td>{{ issue.issued_at.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ issue.due_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if issue.returned_at %}
+                                {{ issue.returned_at.strftime('%Y-%m-%d') }}
+                            {% else %}
+                                <span class="text-muted">Not Returned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if issue.returned_at %}
+                                <span class="badge bg-success">Returned</span>
+                            {% else %}
+                                <span class="badge bg-warning">Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not issue.returned_at %}
+                                <a href="{{ url_for('librarian.mark_returned', issue_id=issue.id) }}" 
+                                   class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-circle"></i> Mark Returned
+                                </a>
+                            {% else %}
+                                <span class="text-muted">Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No issues found.</p>
+    {% endif %}
+</div>
+{% endblock %}

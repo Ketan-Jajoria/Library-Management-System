@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | Smart Library{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <h2 class="text-blue-400 mb-4">🎓 Student Dashboard</h2>
+
+    <!-- Welcome Message -->
+    <div class="card mb-4 text-center shadow-sm">
+        <div class="card-body">
+            <h5 class="text-light">Welcome, {{ current_user.name }}</h5>
+            <p class="text-muted">Here you can explore available books, track your borrowings, and manage your account.</p>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-journal-check display-6 text-primary"></i>
+                    <h5>Books Borrowed</h5>
+                    <h2>{{ borrowed_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-check-circle display-6 text-success"></i>
+                    <h5>Books Returned</h5>
+                    <h2>{{ returned_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-exclamation-triangle display-6 text-danger"></i>
+                    <h5>Overdue Books</h5>
+                    <h2>{{ overdue_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Books -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📚 Available Books</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Available Copies</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in available_books %}
+                        <tr>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.category or 'N/A' }}</td>
+                            <td>{{ book.available_copies }}</td>
+                            <td>
+                                <a href="{{ url_for('student.request_book', book_id=book.id) }}" 
+                                   class="btn btn-sm btn-primary">
+                                   <i class="bi bi-plus-circle"></i> Request
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No books available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Borrowings -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📑 My Borrowings</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for borrowing in my_borrowings %}
+                        <tr>
+                            <td>{{ borrowing.book.title }}</td>
+                            <td>{{ borrowing.borrow_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ borrowing.due_date.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if borrowing.returned %}
+                                    <span class="badge bg-success">Returned</span>
+                                {% elif borrowing.due_date < current_date %}
+                                    <span class="badge bg-danger">Overdue</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Borrowed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No borrowings yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">👋 Welcome, {{ student.username }}</h2>
+
+    <!-- Quick Actions -->
+    <div class="mb-4">
+        <a href="{{ url_for('student.browse_books') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-book"></i> Browse Books
+        </a>
+        <a href="{{ url_for('student.view_issues') }}" class="btn btn-secondary btn-sm">
+            <i class="bi bi-journal-text"></i> My Issues
+        </a>
+    </div>
+
+    <!-- Reservations -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">📖 My Reservations</h5>
+        </div>
+        <div class="card-body">
+            {% if reservations %}
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Status</th>
+                                <th>Reserved At</th>
+                                <th>Expiry Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for reservation in reservations %}
+                            <tr>
+                                <td>{{ reservation.book.title }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if reservation.status == 'approved' %} bg-success
+                                        {% elif reservation.status == 'denied' %} bg-danger
+                                        {% elif reservation.status == 'pending' %} bg-warning
+                                        {% else %} bg-secondary {% endif %}">
+                                        {{ reservation.status }}
+                                    </span>
+                                </td>
+                                <td>{{ reservation.reserved_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    {% if reservation.expiry_date %}
+                                        {{ reservation.expiry_date.strftime('%Y-%m-%d') }}
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No reservations yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Active Issues -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">📚 Active Issues</h5>
+        </div>
+        <div class="card-body">
+            {% if issues %}
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Issued At</th>
+                                <th>Due Date</th>
+                                <th>Fine</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for issue in issues %}
+                            <tr>
+                                <td>{{ issue.book.title }}</td>
+                                <td>{{ issue.issued_at.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ issue.due_date.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    {% if issue.fine > 0 %}
+                                        <span class="text-danger">₹{{ issue.fine }}</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No active issues.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

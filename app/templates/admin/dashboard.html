@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- Quick Navigation -->
+    <div class="mb-3">
+        <a href="{{ url_for('admin.manage_users') }}" class="btn btn-primary btn-sm">Manage Users</a>
+        <a href="{{ url_for('admin.view_logs') }}" class="btn btn-secondary btn-sm">View Logs</a>
+    </div>
+
+    <!-- System Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people display-6 text-primary"></i>
+                    <h5 class="card-title mt-2">Total Users</h5>
+                    <p class="display-6">{{ total_users }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-shield-lock display-6 text-danger"></i>
+                    <h5 class="card-title mt-2">Admins</h5>
+                    <p class="display-6">{{ total_admins }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-book display-6 text-success"></i>
+                    <h5 class="card-title mt-2">Librarians</h5>
+                    <p class="display-6">{{ total_librarians }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-mortarboard display-6 text-info"></i>
+                    <h5 class="card-title mt-2">Students</h5>
+                    <p class="display-6">{{ total_students }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Logs -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Recent Activity Logs</h5>
+        </div>
+        <div class="card-body">
+            {% if logs %}
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Entity</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td>
+                                    {% if log.user %}
+                                        {{ log.user.username }} ({{ log.user.role }})
+                                    {% else %}
+                                        User ID {{ log.user_id }}
+                                    {% endif %}
+                                </td>
+                                <td>{{ log.action }}</td>
+                                <td>
+                                    {% if log.entity_type %}
+                                        {{ log.entity_type }} #{{ log.entity_id }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <a href="{{ url_for('admin.view_logs') }}" class="btn btn-outline-primary btn-sm mt-2">
+                    View All Logs
+                </a>
+            {% else %}
+                <p class="text-muted">No recent activity logs.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

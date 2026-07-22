@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Borrowings | Smart Library{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <h2 class="text-blue-400 mb-4">📑 Borrowings</h2>
+
+    <!-- Issue New Book Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('librarian.issue_book') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-journal-plus"></i> Issue New Book
+        </a>
+    </div>
+
+    <!-- Borrowings Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Current Borrowings</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Borrowing ID</th>
+                            <th>Member</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for borrowing in borrowings %}
+                        <tr>
+                            <td>{{ borrowing.id }}</td>
+                            <td>{{ borrowing.member.name }}</td>
+                            <td>{{ borrowing.book.title }}</td>
+                            <td>{{ borrowing.borrow_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ borrowing.due_date.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if borrowing.returned %}
+                                    <span class="badge bg-success">Returned</span>
+                                {% elif borrowing.due_date < current_date %}
+                                    <span class="badge bg-danger">Overdue</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Borrowed</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not borrowing.returned %}
+                                    <a href="{{ url_for('librarian.return_book', borrowing_id=borrowing.id) }}" 
+                                       class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-circle"></i> Mark Returned
+                                    </a>
+                                {% endif %}
+                                <a href="{{ url_for('librarian.delete_borrowing', borrowing_id=borrowing.id) }}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure you want to delete this borrowing record?');">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No borrowings found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

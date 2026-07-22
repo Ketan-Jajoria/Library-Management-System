@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Manage Members | Smart Library{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <h2 class="text-blue-400 mb-4">👥 Manage Members</h2>
+
+    <!-- Add New Member Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('librarian.add_member') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-person-plus"></i> Add New Member
+        </a>
+    </div>
+
+    <!-- Members Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Registered Members</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+                            <td>{{ member.id }}</td>
+                            <td>{{ member.name }}</td>
+                            <td>{{ member.email }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if member.role == 'admin' %} bg-danger
+                                    {% elif member.role == 'librarian' %} bg-info
+                                    {% elif member.role == 'student' %} bg-success
+                                    {% else %} bg-secondary {% endif %}">
+                                    {{ member.role }}
+                                </span>
+                            </td>
+                            <td>{{ member.joined_on.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                <a href="{{ url_for('librarian.edit_member', member_id=member.id) }}" 
+                                   class="btn btn-sm btn-primary">
+                                   <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a href="{{ url_for('librarian.delete_member', member_id=member.id) }}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure you want to delete this member?');">
+                                   <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No members found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

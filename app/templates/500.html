@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}500 - Server Error | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1 class="display-4">⚠️ 500</h1>
+    <p class="lead">Something went wrong on our end. Please try again later.</p>
+    <hr class="my-4">
+    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+        <a href="{{ url_for('home.home') }}" class="btn btn-primary">
+            <i class="bi bi-house-door"></i> Back to Home
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+        </a>
+    </div>
+    <p class="text-muted mt-3">
+        If the problem persists, please contact the system administrator.
+    </p>
+</div>
+{% endblock %}

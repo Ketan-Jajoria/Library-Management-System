@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}About | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="mb-4 text-center">ℹ️ About Smart Library</h1>
+                    
+                    <!-- Mission -->
+                    <section class="mb-4">
+                        <h4 class="text-blue-400">🎯 Our Mission</h4>
+                        <p class="text-muted">
+                            To empower students, librarians, and administrators with a modern, digital-first library system 
+                            that makes managing books, reservations, and users seamless and efficient.
+                        </p>
+                    </section>
+
+                    <!-- Vision -->
+                    <section class="mb-4">
+                        <h4 class="text-blue-400">🌍 Our Vision</h4>
+                        <p class="text-muted">
+                            We envision a connected learning environment where knowledge is accessible anytime, anywhere. 
+                            Smart Library bridges traditional libraries with digital innovation.
+                        </p>
+                    </section>
+
+                    <!-- Features -->
+                    <section class="mb-4">
+                        <h4 class="text-blue-400">⚡ Key Features</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">📚 Browse and reserve books online</li>
+                            <li class="list-group-item">👥 Role-based dashboards for students, librarians, and admins</li>
+                            <li class="list-group-item">📑 Track borrowings, due dates, and fines</li>
+                            <li class="list-group-item">📜 System activity logs for transparency</li>
+                            <li class="list-group-item">📊 Reports and analytics for administrators</li>
+                        </ul>
+                    </section>
+
+                    <!-- Call to Action -->
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg">
+                            <i class="bi bi-person-plus"></i> Get Started
+                        </a>
+                        <a href="{{ url_for('home.home') }}" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-house-door"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer text-muted text-center">
+                    <small>Smart Library Management System — Built with Flask & Bootstrap</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

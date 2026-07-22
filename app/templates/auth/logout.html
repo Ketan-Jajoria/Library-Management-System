@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Logout | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Logout Card -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="mb-3">✅ You have been logged out</h2>
+                    <p class="text-muted">Thank you for using the Smart Library Management System.</p>
+                    <hr>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i> Login Again
+                        </a>
+                        <a href="{{ url_for('home.home') }}" class="btn btn-secondary">
+                            <i class="bi bi-house-door"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    <small>🔒 Session ended securely</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

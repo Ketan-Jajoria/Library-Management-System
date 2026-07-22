@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Manage Reservations{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Manage Reservations</h2>
+
+    {% if reservations %}
+        <div class="table-responsive shadow-sm">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Reservation ID</th>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Status</th>
+                        <th>Reserved At</th>
+                        <th>Expiry Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.id }}</td>
+                        <td>{{ reservation.book.title }}</td>
+                        <td>{{ reservation.student.username }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if reservation.status == 'approved' %} bg-success
+                                {% elif reservation.status == 'denied' %} bg-danger
+                                {% elif reservation.status == 'pending' %} bg-warning
+                                {% else %} bg-secondary {% endif %}">
+                                {{ reservation.status }}
+                            </span>
+                        </td>
+                        <td>{{ reservation.reserved_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if reservation.expiry_date %}
+                                {{ reservation.expiry_date.strftime('%Y-%m-%d') }}
+                            {% else %}
+                                <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if reservation.status == 'pending' %}
+                                <a href="{{ url_for('librarian.approve_reservation', reservation_id=reservation.id) }}" 
+                                   class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-circle"></i> Approve
+                                </a>
+                                <a href="{{ url_for('librarian.deny_reservation', reservation_id=reservation.id) }}" 
+                                   class="btn btn-sm btn-danger">
+                                    <i class="bi bi-x-circle"></i> Deny
+                                </a>
+                            {% else %}
+                                <span class="text-muted">No actions</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No reservations found.</p>
+    {% endif %}
+</div>
+{% endblock %}

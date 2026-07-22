@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Profile Settings | Smart Library{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2 class="text-center text-blue-400 mb-4">👤 Profile Settings</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Profile Form -->
+    <form method="POST" action="{{ url_for('auth.profile_settings') }}" enctype="multipart/form-data">
+        <!-- Name -->
+        <div class="mb-3">
+            <label for="name" class="form-label text-light">Full Name</label>
+            <input type="text" class="form-control" id="name" name="name" 
+                   value="{{ current_user.name }}" placeholder="Enter your full name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label for="email" class="form-label text-light">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" 
+                   value="{{ current_user.email }}" placeholder="Enter your email" required>
+        </div>
+
+        <!-- Role (read-only) -->
+        <div class="mb-3">
+            <label for="role" class="form-label text-light">Role</label>
+            <input type="text" class="form-control" id="role" name="role" 
+                   value="{{ current_user.role }}" readonly>
+        </div>
+
+        <!-- Avatar Upload -->
+        <div class="mb-3">
+            <label for="avatar" class="form-label text-light">Profile Picture</label>
+            <input type="file" class="form-control" id="avatar" name="avatar" accept="image/*">
+            {% if current_user.avatar %}
+                <div class="mt-2 text-center">
+                    <img src="{{ url_for('static', filename='uploads/' ~ current_user.avatar) }}" 
+                         alt="Profile Picture" class="rounded-circle border border-primary shadow-sm" width="100" height="100">
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Save Button -->
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-save"></i> Save Changes
+        </button>
+    </form>
+
+    <!-- Back to Dashboard -->
+    <div class="text-center mt-3">
+        <p class="text-light">Done here? 
+            <a href="{{ url_for('dashboard.index') }}" class="text-blue-400">Return to Dashboard</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

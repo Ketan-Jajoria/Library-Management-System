@@ -1,4 +1,5 @@
 from app import db
+from datetime import datetime
 from app.models.book_author import book_author   # ✅ Import association table
 
 class Book(db.Model):
@@ -13,7 +14,7 @@ class Book(db.Model):
         "Author",
         secondary=book_author,
         back_populates="books"
-    )  # ✅ removed lazy="dynamic" so it's list-like
+    )  # ✅ list-like relationship for easier handling
 
     # One-to-many relationships
     reservations = db.relationship(
@@ -29,6 +30,10 @@ class Book(db.Model):
         cascade="all, delete-orphan"
     )
 
+    # Audit fields
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
     def __repr__(self):
         return f"<Book id={self.id} title={self.title} isbn={self.isbn}>"
 
@@ -38,9 +43,12 @@ class Book(db.Model):
             "id": self.id,
             "title": self.title,
             "isbn": self.isbn,
-            "authors": [author.name for author in self.authors]
+            "authors": [author.name for author in self.authors],
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
 
+    # Helper methods
     def add_author(self, author):
         """Associate an author with this book."""
         if author not in self.authors:
@@ -55,4 +63,4 @@ class Book(db.Model):
         """Return True if the book is not currently issued."""
         # If there is any active issue (returned_at is None), the book is not available
         active_issue = any(issue.returned_at is None for issue in self.issues)
-        return not active_issue        
+        return not active_issue

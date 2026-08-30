@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Payment History | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-blue-400 mb-4">💳 Payment History</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if payments %}
+        <div class="table-responsive shadow-sm">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Book</th>
+                        <th>Fine Amount</th>
+                        <th>Paid On</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.transaction_id }}</td>
+                        <td>{{ payment.book.title }}</td>
+                        <td>
+                            <span class="text-danger">₹{{ payment.amount }}</span>
+                        </td>
+                        <td>{{ payment.paid_on.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ payment.method or 'N/A' }}</td>
+                        <td>
+                            {% if payment.success %}
+                                <span class="badge bg-success">Successful</span>
+                            {% else %}
+                                <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No payment history found.</p>
+    {% endif %}
+</div>
+{% endblock %}

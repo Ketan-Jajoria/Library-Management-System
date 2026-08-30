@@ -17,7 +17,6 @@ def dashboard():
     if not current_user.is_student():
         return "Unauthorized", 403
 
-    # Fetch student reservations and active issues
     reservations = Reservation.query.filter_by(student_id=current_user.id).all()
     issues = Issue.query.filter_by(student_id=current_user.id, returned_at=None).all()
 
@@ -51,16 +50,15 @@ def reserve_book(book_id):
 
     book = Book.query.get_or_404(book_id)
 
-    # ✅ Check availability (implement Book.is_available() in model)
+    # ✅ Check availability
     if hasattr(book, "is_available") and not book.is_available():
         flash("Book is not available for reservation.", "danger")
         return redirect(url_for("student.browse_books"))
 
-    reservation = Reservation(student_id=current_user.id, book_id=book.id)
+    reservation = Reservation(student_id=current_user.id, book_id=book.id, status="pending")
     db.session.add(reservation)
     db.session.commit()
 
-    # ✅ Log activity
     log_action(current_user.id, f"Reserved book '{book.title}'")
 
     flash("Book reserved successfully! Await librarian approval.", "success")
@@ -77,3 +75,23 @@ def view_issues():
 
     issues = Issue.query.filter_by(student_id=current_user.id).all()
     return render_template("student/issues.html", issues=issues)
+
+# -------------------
+# 🔹 Cancel Reservation
+# -------------------
+@student_bp.route("/cancel_reservation/<int:reservation_id>")
+@login_required
+def cancel_reservation(reservation_id):
+    if not current_user.is_student():
+        return "Unauthorized", 403
+
+    reservation = Reservation.query.get_or_404(reservation_id)
+    if reservation.student_id != current_user.id:
+        return "Unauthorized", 403
+
+    reservation.cancel()
+    db.session.commit()
+
+    log_action(current_user.id, f"Cancelled reservation ID={reservation.id}")
+    flash("Reservation cancelled successfully.", "info")
+    return redirect(url_for("student.dashboard"))

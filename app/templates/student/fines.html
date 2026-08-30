@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}My Fines | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-blue-400 mb-4">💰 My Fines</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if fines %}
+        <div class="table-responsive shadow-sm">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Book</th>
+                        <th>Issued At</th>
+                        <th>Due Date</th>
+                        <th>Returned At</th>
+                        <th>Fine Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fine in fines %}
+                    <tr>
+                        <td>{{ fine.book.title }}</td>
+                        <td>{{ fine.issued_at.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ fine.due_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if fine.returned_at %}
+                                {{ fine.returned_at.strftime('%Y-%m-%d') }}
+                            {% else %}
+                                <span class="text-muted">Not Returned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if fine.amount > 0 %}
+                                <span class="text-danger">₹{{ fine.amount }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if fine.paid %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-danger">Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">You have no fines at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

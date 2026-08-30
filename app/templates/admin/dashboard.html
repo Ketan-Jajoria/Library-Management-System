@@ -52,7 +52,7 @@
     </div>
 
     <!-- Recent Activity Logs -->
-    <div class="card shadow-sm">
+    <div class="card shadow-sm mb-4">
         <div class="card-header bg-dark text-white">
             <h5 class="mb-0">Recent Activity Logs</h5>
         </div>
@@ -66,6 +66,7 @@
                                 <th>Action</th>
                                 <th>Entity</th>
                                 <th>Timestamp</th>
+                                <th>Email</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -87,6 +88,16 @@
                                     {% endif %}
                                 </td>
                                 <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    {% if log.user and log.user.email %}
+                                        <a href="{{ url_for('admin.send_email', user_id=log.user.id) }}" 
+                                           class="btn btn-sm btn-secondary">
+                                           <i class="bi bi-envelope"></i> Email
+                                        </a>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
                             </tr>
                             {% endfor %}
                         </tbody>

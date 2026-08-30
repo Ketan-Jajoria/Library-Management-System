@@ -1,5 +1,5 @@
-from app import db
 from datetime import datetime
+from app import db
 
 class ActivityLog(db.Model):
     __tablename__ = "activity_logs"
@@ -17,7 +17,10 @@ class ActivityLog(db.Model):
         self.action = action
 
     def __repr__(self):
-        return f"<ActivityLog id={self.id} user={self.user_id} action={self.action} time={self.timestamp}>"
+        return (
+            f"<ActivityLog id={self.id} user={self.user_id} "
+            f"action={self.action} time={self.timestamp}>"
+        )
 
     def to_dict(self):
         """Return dictionary representation for API responses"""
@@ -25,7 +28,7 @@ class ActivityLog(db.Model):
             "id": self.id,
             "user_id": self.user_id,
             "action": self.action,
-            "timestamp": self.timestamp.isoformat() if self.timestamp else None
+            "timestamp": self.timestamp.isoformat() if self.timestamp else None,
         }
 
 

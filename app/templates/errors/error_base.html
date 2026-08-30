@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Error | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <!-- Error Code & Emoji -->
+    <h1 class="display-4">
+        {{ error_icon }} {{ error_code }}
+    </h1>
+
+    <!-- Error Message -->
+    <p class="lead">{{ error_message }}</p>
+    <hr class="my-4">
+
+    <!-- Navigation Buttons -->
+    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+        <a href="{{ url_for('home.home') }}" class="btn btn-primary">
+            <i class="bi bi-house-door"></i> Back to Home
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+        </a>
+    </div>
+
+    <!-- Extra Note -->
+    <p class="text-muted mt-3">
+        {{ error_note }}
+    </p>
+</div>
+{% endblock %}

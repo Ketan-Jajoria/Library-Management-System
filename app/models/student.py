@@ -21,12 +21,19 @@ class Student(User):
         lazy=True,
         cascade="all, delete-orphan"
     )
+    payments = db.relationship(
+        "Payment",
+        back_populates="student",   # ✅ explicit link to Payment.student
+        lazy=True,
+        cascade="all, delete-orphan"
+    )
 
     # Extra fields specific to students
     enrollment_number = db.Column(db.String(50), unique=True, nullable=True)
     course = db.Column(db.String(100), nullable=True)
     year = db.Column(db.Integer, nullable=True)
 
+    # Audit fields
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
@@ -35,7 +42,10 @@ class Student(User):
     }
 
     def __repr__(self):
-        return f"<Student id={self.id} username={self.username} enrollment={self.enrollment_number}>"
+        return (
+            f"<Student id={self.id} username={self.username} "
+            f"enrollment={self.enrollment_number} course={self.course} year={self.year}>"
+        )
 
     def to_dict(self):
         """Return dictionary representation for API responses"""

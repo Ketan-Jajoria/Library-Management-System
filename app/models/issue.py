@@ -58,4 +58,6 @@ class Issue(db.Model):
             "due_date": self.due_date.isoformat() if self.due_date else None,
             "returned_at": self.returned_at.isoformat() if self.returned_at else None,
             "fine": self.fine,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }

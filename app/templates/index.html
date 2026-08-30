@@ -14,13 +14,26 @@
     <!-- Custom Dark Theme CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body class="bg-dark text-light">
+<body class="bg-dark text-light d-flex flex-column min-vh-100">
 
-    <div class="container text-center mt-5">
+    <!-- Hero Section -->
+    <div class="container text-center my-auto">
         <h1 class="display-4 mb-3">📚 Smart Library Management System</h1>
         <p class="lead text-muted">Welcome to your digital library. Please choose an option below:</p>
 
         <hr class="my-4">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
 
         <!-- Quick Links -->
         <div class="d-grid gap-2 d-md-flex justify-content-md-center">
@@ -30,11 +43,14 @@
             <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg">
                 <i class="bi bi-person-plus"></i> Register
             </a>
+            <a href="{{ url_for('main.about') }}" class="btn btn-info btn-lg">
+                <i class="bi bi-info-circle"></i> Learn More
+            </a>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="footer text-center mt-5">
+    <footer class="footer text-center mt-auto py-3 bg-dark">
         <p class="mb-0">© 2026 Smart Library Management System</p>
         <small>Built with Flask & Bootstrap | Dark Mode Theme</small>
     </footer>

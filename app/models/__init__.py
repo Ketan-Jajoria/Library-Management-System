@@ -9,7 +9,8 @@ from app.models.admin import Admin
 # Library entities
 from app.models.book import Book
 from app.models.author import Author
-from app.models.book_author import book_author  # ✅ association table
+from app.models.book_author import book_author
 from app.models.reservation import Reservation
-from app.models.issue import Issue   # ✅ Issue model
+from app.models.issue import Issue
 from app.models.activity_log import ActivityLog
+from app.models.payment import Payment   # ✅ new Payment model

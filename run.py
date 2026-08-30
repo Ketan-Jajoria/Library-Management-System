@@ -21,6 +21,46 @@ app = create_app(config_name)
 with app.app_context():
     db.create_all()
 
+    # -------------------
+    # 🔹 Predefined Admins
+    # -------------------
+    predefined_admins = [
+        {"username": "admin1", "email": "admin1@library.com", "password": "admin123"},
+        {"username": "admin2", "email": "admin2@library.com", "password": "admin123"},
+    ]
+
+    for admin_data in predefined_admins:
+        existing_admin = Admin.query.filter_by(username=admin_data["username"]).first()
+        if not existing_admin:
+            admin = Admin(
+                username=admin_data["username"],
+                email=admin_data["email"],
+                role="admin"
+            )
+            admin.set_password(admin_data["password"])
+            db.session.add(admin)
+
+    # -------------------
+    # 🔹 Predefined Librarians
+    # -------------------
+    predefined_librarians = [
+        {"username": "librarian1", "email": "lib1@library.com", "password": "lib123"},
+        {"username": "librarian2", "email": "lib2@library.com", "password": "lib123"},
+    ]
+
+    for librarian_data in predefined_librarians:
+        existing_lib = Librarian.query.filter_by(username=librarian_data["username"]).first()
+        if not existing_lib:
+            librarian = Librarian(
+                username=librarian_data["username"],
+                email=librarian_data["email"],
+                role="librarian"
+            )
+            librarian.set_password(librarian_data["password"])
+            db.session.add(librarian)
+
+    db.session.commit()
+
 # Provide shell context for interactive debugging
 @app.shell_context_processor
 def make_shell_context():
@@ -38,4 +78,8 @@ def make_shell_context():
 
 if __name__ == "__main__":
     # Run the app with environment‑specific debug setting
-    app.run(debug=(config_name == "development"))
+    app.run(
+        host="0.0.0.0",  # ✅ allows external access if deployed
+        port=int(os.environ.get("PORT", 5000)),  # ✅ configurable port
+        debug=(config_name == "development")
+    )

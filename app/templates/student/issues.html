@@ -3,7 +3,19 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">📚 My Borrowed Books</h2>
+    <h2 class="text-blue-400 mb-4">📚 My Borrowed Books</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
     {% if issues %}
         <div class="table-responsive shadow-sm">
@@ -14,6 +26,7 @@
                         <th>Issued At</th>
                         <th>Due Date</th>
                         <th>Returned At</th>
+                        <th>Status</th>
                         <th>Fine</th>
                     </tr>
                 </thead>
@@ -34,6 +47,15 @@
                                 {{ issue.returned_at.strftime('%Y-%m-%d') }}
                             {% else %}
                                 <span class="badge bg-warning text-dark">Not Returned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if issue.returned_at %}
+                                <span class="badge bg-success">Returned</span>
+                            {% elif issue.due_date and issue.due_date < current_date %}
+                                <span class="badge bg-danger">Overdue</span>
+                            {% else %}
+                                <span class="badge bg-info">Active</span>
                             {% endif %}
                         </td>
                         <td>

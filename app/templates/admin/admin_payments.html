@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Payments Overview | Smart Library{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <h2 class="text-blue-400 mb-4">💳 Payments Overview</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Filters & Export -->
+    <div class="d-flex justify-content-between mb-3">
+        <form method="GET" action="{{ url_for('admin.payments') }}" class="d-flex gap-2">
+            <input type="date" name="start_date" class="form-control form-control-sm">
+            <input type="date" name="end_date" class="form-control form-control-sm">
+            <select name="status" class="form-select form-select-sm">
+                <option value="">All Status</option>
+                <option value="success">Successful</option>
+                <option value="failed">Failed</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary btn-sm">Filter</button>
+        </form>
+        <div>
+            <a href="{{ url_for('admin.export_payments', format='csv') }}" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+            </a>
+            <a href="{{ url_for('admin.export_payments', format='pdf') }}" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Export PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">All Student Payments</h5>
+        </div>
+        <div class="card-body">
+            {% if payments %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Student</th>
+                                <th>Book</th>
+                                <th>Amount</th>
+                                <th>Paid On</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in payments %}
+                            <tr>
+                                <td>{{ payment.transaction_id }}</td>
+                                <td>{{ payment.student.name }}</td>
+                                <td>{{ payment.book.title }}</td>
+                                <td><span class="text-danger">₹{{ payment.amount }}</span></td>
+                                <td>{{ payment.paid_on.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>{{ payment.method or 'N/A' }}</td>
+                                <td>
+                                    {% if payment.success %}
+                                        <span class="badge bg-success">Successful</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Failed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No payment records found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

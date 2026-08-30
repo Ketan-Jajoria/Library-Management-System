@@ -40,16 +40,16 @@ class Author(db.Model):
             "website": self.website,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
-            "books": [book.title for book in self.books] if not isinstance(self.books, db.Query) else []
+            "books": [book.title for book in self.books.all()]  # ✅ ensures proper query execution
         }
 
     # Helper methods
     def add_book(self, book):
         """Associate a book with this author."""
-        if book not in self.books:
+        if not self.books.filter_by(id=book.id).first():
             self.books.append(book)
 
     def remove_book(self, book):
         """Remove an associated book from this author."""
-        if book in self.books:
+        if self.books.filter_by(id=book.id).first():
             self.books.remove(book)

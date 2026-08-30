@@ -1,27 +1,46 @@
 {% extends "base.html" %}
+{% block title %}Add Book | Smart Library{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-    <h2>Add New Book</h2>
+    <h2 class="text-blue-400 mb-4">📖 Add New Book</h2>
 
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Add Book Form -->
     <form method="POST" action="{{ url_for('librarian.add_book') }}">
         <div class="mb-3">
-            <label for="title" class="form-label">Book Title</label>
-            <input type="text" class="form-control" id="title" name="title" required>
+            <label for="title" class="form-label text-light">Book Title</label>
+            <input type="text" class="form-control" id="title" name="title" placeholder="Enter book title" required>
         </div>
 
         <div class="mb-3">
-            <label for="author" class="form-label">Author</label>
-            <input type="text" class="form-control" id="author" name="author" required>
+            <label for="author" class="form-label text-light">Author</label>
+            <input type="text" class="form-control" id="author" name="author" placeholder="Enter author name" required>
         </div>
 
         <div class="mb-3">
-            <label for="isbn" class="form-label">ISBN</label>
-            <input type="text" class="form-control" id="isbn" name="isbn" required>
+            <label for="isbn" class="form-label text-light">ISBN</label>
+            <input type="text" class="form-control" id="isbn" name="isbn" placeholder="Enter ISBN number" required>
         </div>
 
-        <button type="submit" class="btn btn-success">Add Book</button>
-        <a href="{{ url_for('librarian.manage_books') }}" class="btn btn-secondary">Cancel</a>
+        <!-- Action Buttons -->
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-bookmark-plus"></i> Add Book
+        </button>
+        <a href="{{ url_for('librarian.manage_books') }}" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancel
+        </a>
     </form>
 </div>
 {% endblock %}

@@ -217,7 +217,12 @@ def get_activity_logs():
 def add_activity_log():
     data = request.get_json()
     if not data or "user_id" not in data or "action" not in data:
-        return jsonify
+        return jsonify({"error": "Invalid data"}), 400
+    new_log = ActivityLog(user_id=data["user_id"], action=data["action"])
+    db.session.add(new_log)
+    db.session.commit()
+    log_action(current_user.id, f"Manually added activity log for user_id={data['user_id']}")
+    return jsonify({"message": "Activity log added", "id": new_log.id}), 201
 
 @api_bp.route("/activity_logs/<int:log_id>", methods=["DELETE"])
 @login_required

@@ -3,29 +3,48 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2>Edit Book</h2>
+    <h2 class="text-blue-400 mb-4">✏️ Edit Book</h2>
 
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Edit Book Form -->
     <form method="POST" action="{{ url_for('librarian.edit_book', book_id=book.id) }}">
         <div class="mb-3">
-            <label for="title" class="form-label">Book Title</label>
+            <label for="title" class="form-label text-light">Book Title</label>
             <input type="text" class="form-control" id="title" name="title" 
-                   value="{{ book.title }}" required>
+                   value="{{ book.title }}" placeholder="Enter book title" required>
         </div>
 
         <div class="mb-3">
-            <label for="isbn" class="form-label">ISBN</label>
+            <label for="isbn" class="form-label text-light">ISBN</label>
             <input type="text" class="form-control" id="isbn" name="isbn" 
-                   value="{{ book.isbn or '' }}">
+                   value="{{ book.isbn or '' }}" placeholder="Enter ISBN number">
         </div>
 
         <div class="mb-3">
-            <label for="authors" class="form-label">Authors (comma-separated)</label>
+            <label for="authors" class="form-label text-light">Authors (comma-separated)</label>
             <input type="text" class="form-control" id="authors" name="authors"
-                   value="{{ book.authors | map(attribute='name') | join(', ') }}">
+                   value="{{ book.authors | map(attribute='name') | join(', ') }}" 
+                   placeholder="Enter author names">
         </div>
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a href="{{ url_for('librarian.manage_books') }}" class="btn btn-secondary">Cancel</a>
+        <!-- Action Buttons -->
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-save"></i> Save Changes
+        </button>
+        <a href="{{ url_for('librarian.manage_books') }}" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancel
+        </a>
     </form>
 </div>
 {% endblock %}

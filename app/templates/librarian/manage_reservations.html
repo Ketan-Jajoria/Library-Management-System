@@ -1,9 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Manage Reservations{% endblock %}
+{% block title %}Manage Reservations | Smart Library{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Manage Reservations</h2>
+    <h2 class="text-blue-400 mb-4">📑 Manage Reservations</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
     {% if reservations %}
         <div class="table-responsive shadow-sm">
@@ -29,7 +41,7 @@
                             <span class="badge 
                                 {% if reservation.status == 'approved' %} bg-success
                                 {% elif reservation.status == 'denied' %} bg-danger
-                                {% elif reservation.status == 'pending' %} bg-warning
+                                {% elif reservation.status == 'pending' %} bg-warning text-dark
                                 {% else %} bg-secondary {% endif %}">
                                 {{ reservation.status }}
                             </span>

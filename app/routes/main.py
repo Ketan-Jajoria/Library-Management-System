@@ -19,6 +19,7 @@ def index():
         elif current_user.is_student():
             return redirect(url_for("student.dashboard"))
 
+    # Public homepage for guests
     return render_template("index.html")
 
 # -------------------
@@ -26,11 +27,11 @@ def index():
 # -------------------
 @main_bp.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("home/about.html")
 
 # -------------------
 # 🔹 Contact Page
 # -------------------
 @main_bp.route("/contact")
 def contact():
-    return render_template("contact.html")
+    return render_template("home/contact.html")

@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="login-container">
-    <h2 class="text-center text-blue-400 mb-4">📝 Create Account</h2>
+    <h2 class="text-center text-blue-400 mb-4">📝 Create Student Account</h2>
 
     <!-- Registration Form -->
     <form method="POST" action="{{ url_for('auth.register') }}">
@@ -35,15 +35,16 @@
                    placeholder="Re-enter password" required>
         </div>
 
-        <!-- Role Selection -->
+        <!-- Role Selection (Students Only) -->
         <div class="mb-3">
             <label for="role" class="form-label text-light">Register As</label>
             <select class="form-select" id="role" name="role" required>
                 <option value="">Select role...</option>
                 <option value="student">Student</option>
-                <option value="librarian">Librarian</option>
-                <option value="admin">Admin</option>
             </select>
+            <small class="text-muted">
+                📌 Note: Only students can self-register. Librarians and admins must log in with existing accounts.
+            </small>
         </div>
 
         <!-- Register Button -->

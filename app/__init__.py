@@ -2,6 +2,7 @@ from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager
+from flask_mail import Mail
 from config import config
 
 # Initialize extensions
@@ -10,6 +11,7 @@ migrate = Migrate()
 login_manager = LoginManager()
 login_manager.login_view = "auth.login"
 login_manager.login_message_category = "info"
+mail = Mail()   # ✅ Global mail object
 
 def create_app(config_name="development"):
     app = Flask(__name__, instance_relative_config=True)
@@ -19,6 +21,7 @@ def create_app(config_name="development"):
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
+    mail.init_app(app)   # ✅ Initialize Flask-Mail here
 
     # Register blueprints
     from app.routes import auth_bp, student_bp, librarian_bp, admin_bp, main_bp
@@ -26,7 +29,7 @@ def create_app(config_name="development"):
     app.register_blueprint(student_bp, url_prefix="/student")
     app.register_blueprint(librarian_bp, url_prefix="/librarian")
     app.register_blueprint(admin_bp, url_prefix="/admin")
-    app.register_blueprint(main_bp)   # ✅ main blueprint registered
+    app.register_blueprint(main_bp)
 
     # Reports blueprint
     from app.reports.routes import reports_bp

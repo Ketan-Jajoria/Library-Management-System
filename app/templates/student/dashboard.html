@@ -40,7 +40,7 @@
                                     <span class="badge 
                                         {% if reservation.status == 'approved' %} bg-success
                                         {% elif reservation.status == 'denied' %} bg-danger
-                                        {% elif reservation.status == 'pending' %} bg-warning
+                                        {% elif reservation.status == 'pending' %} bg-warning text-dark
                                         {% else %} bg-secondary {% endif %}">
                                         {{ reservation.status }}
                                     </span>

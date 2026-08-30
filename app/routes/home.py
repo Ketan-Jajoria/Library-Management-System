@@ -19,4 +19,3 @@ def index():
 
     # If not logged in, show public home page
     return render_template("home.html")
-

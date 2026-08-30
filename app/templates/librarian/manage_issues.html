@@ -1,9 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Manage Issues{% endblock %}
+{% block title %}Manage Issues | Smart Library{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Manage Issues (Borrowed Books)</h2>
+    <h2 class="text-blue-400 mb-4">📑 Manage Issues (Borrowed Books)</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
     {% if issues %}
         <div class="table-responsive shadow-sm">
@@ -38,8 +50,10 @@
                         <td>
                             {% if issue.returned_at %}
                                 <span class="badge bg-success">Returned</span>
+                            {% elif issue.due_date < current_date %}
+                                <span class="badge bg-danger">Overdue</span>
                             {% else %}
-                                <span class="badge bg-warning">Active</span>
+                                <span class="badge bg-warning text-dark">Active</span>
                             {% endif %}
                         </td>
                         <td>

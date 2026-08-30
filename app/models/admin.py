@@ -20,7 +20,10 @@ class Admin(User):
     }
 
     def __repr__(self):
-        return f"<Admin id={self.id} username={self.username} employee_id={self.employee_id}>"
+        return (
+            f"<Admin id={self.id} username={self.username} "
+            f"employee_id={self.employee_id} designation={self.designation}>"
+        )
 
     def to_dict(self):
         """Return dictionary representation for API responses"""

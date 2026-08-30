@@ -41,6 +41,10 @@
                                    onclick="return confirm('Are you sure you want to delete this user?');">
                                     <i class="bi bi-trash"></i> Delete
                                 </a>
+                                <a href="{{ url_for('admin.send_email', user_id=user.id) }}" 
+                                   class="btn btn-sm btn-secondary">
+                                    <i class="bi bi-envelope"></i> Email
+                                </a>
                             {% else %}
                                 <span class="text-muted">Protected</span>
                             {% endif %}

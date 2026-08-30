@@ -3,7 +3,6 @@ from flask_login import UserMixin
 from datetime import datetime
 from werkzeug.security import generate_password_hash, check_password_hash
 
-
 class User(UserMixin, db.Model):
     __tablename__ = "users"
 
@@ -15,6 +14,7 @@ class User(UserMixin, db.Model):
     # Role can be: "student", "librarian", "admin"
     role = db.Column(db.String(20), nullable=False, default="student")
 
+    # Audit fields
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 

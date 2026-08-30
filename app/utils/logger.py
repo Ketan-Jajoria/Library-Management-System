@@ -1,8 +1,14 @@
 import logging
+import os
 from logging.handlers import RotatingFileHandler
 
 def setup_logger(app):
     """Configure logging for the Flask app with console and file handlers."""
+
+    # Ensure logs directory exists
+    if not os.path.exists("logs"):
+        os.makedirs("logs")
+
     # Set base logging level
     app.logger.setLevel(logging.INFO)
 

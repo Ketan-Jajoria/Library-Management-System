@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin Analytics | Smart Library{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-blue-400 mb-4">📊 Admin Analytics</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people display-6 text-primary"></i>
+                    <h5>Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-book display-6 text-success"></i>
+                    <h5>Total Borrowings</h5>
+                    <h2>{{ total_borrowings }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-cash-coin display-6 text-warning"></i>
+                    <h5>Total Fines</h5>
+                    <h2>₹{{ total_fines }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-credit-card display-6 text-danger"></i>
+                    <h5>Total Payments</h5>
+                    <h2>₹{{ total_payments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📈 User Growth</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="userGrowthChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📚 Borrowing Trends</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="borrowingChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">💰 Fines & Payments</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="financeChart" height="120"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // User Growth Chart
+    const userCtx = document.getElementById('userGrowthChart').getContext('2d');
+    new Chart(userCtx, {
+        type: 'line',
+        data: {
+            labels: {{ user_growth_labels|safe }},
+            datasets: [{
+                label: 'Users Registered',
+                data: {{ user_growth_data|safe }},
+                borderColor: '#0d6efd',
+                fill: false
+            }]
+        }
+    });
+
+    // Borrowing Trends Chart
+    const borrowCtx = document.getElementById('borrowingChart').getContext('2d');
+    new Chart(borrowCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ borrowing_labels|safe }},
+            datasets: [{
+                label: 'Borrowings',
+                data: {{ borrowing_data|safe }},
+                backgroundColor: '#198754'
+            }]
+        }
+    });
+
+    // Fines & Payments Chart
+    const financeCtx = document.getElementById('financeChart').getContext('2d');
+    new Chart(financeCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Fines Collected', 'Payments Received'],
+            datasets: [{
+                data: [{{ total_fines }}, {{ total_payments }}],
+                backgroundColor: ['#ffc107', '#dc3545']
+            }]
+        }
+    });
+</script>
+{% endblock %}

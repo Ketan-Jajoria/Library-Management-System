@@ -1,24 +1,39 @@
 {% extends "base.html" %}
+{% block title %}Librarian Dashboard | Smart Library{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-    <h2>Librarian Dashboard</h2>
+    <h2 class="text-blue-400 mb-4">📊 Librarian Dashboard</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
     <!-- Stats Section -->
-    <div class="row">
+    <div class="row mb-4">
         <div class="col-md-4">
-            <div class="card text-center">
+            <div class="card text-center shadow-sm">
                 <div class="card-body">
-                    <h5>Total Books</h5>
+                    <i class="bi bi-book display-6 text-primary"></i>
+                    <h5 class="mt-2">Total Books</h5>
                     <p class="display-6">{{ total_books }}</p>
                 </div>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card text-center">
+            <div class="card text-center shadow-sm">
                 <div class="card-body">
-                    <h5>Pending Reservations</h5>
+                    <i class="bi bi-journal-check display-6 text-warning"></i>
+                    <h5 class="mt-2">Pending Reservations</h5>
                     <p class="display-6">{{ pending_reservations }}</p>
                     {% if pending_reservations > 0 %}
                         <a href="{{ url_for('librarian.manage_reservations') }}" class="btn btn-warning btn-sm mt-2">
@@ -30,9 +45,10 @@
         </div>
 
         <div class="col-md-4">
-            <div class="card text-center">
+            <div class="card text-center shadow-sm">
                 <div class="card-body">
-                    <h5>Borrowed Books</h5>
+                    <i class="bi bi-journal-bookmark display-6 text-success"></i>
+                    <h5 class="mt-2">Borrowed Books</h5>
                     <p class="display-6">{{ borrowed_books }}</p>
                 </div>
             </div>
@@ -40,19 +56,25 @@
     </div>
 
     <!-- Recent Activity Logs -->
-    <div class="mt-4">
-        <h4>Recent Activity</h4>
-        {% if logs %}
-            <ul class="list-group">
-                {% for log in logs %}
-                    <li class="list-group-item">
-                        {{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} — {{ log.action }}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No recent activity.</p>
-        {% endif %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Recent Activity</h5>
+        </div>
+        <div class="card-body">
+            {% if logs %}
+                <ul class="list-group">
+                    {% for log in logs %}
+                        <li class="list-group-item">
+                            {{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} — {{ log.action }}
+                        </li>
+                    {% endfor %}
+                </ul>
+                <!-- FIX: Removed broken link -->
+                <p class="text-muted mt-3">Showing latest activity logs.</p>
+            {% else %}
+                <p class="text-muted">No recent activity.</p>
+            {% endif %}
+        </div>
     </div>
 </div>
 {% endblock %}

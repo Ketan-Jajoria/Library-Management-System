@@ -36,10 +36,13 @@
         </button>
     </form>
 
-    <!-- Register Link -->
+    <!-- Register Link (Students Only) -->
     <div class="text-center mt-3">
         <p class="text-light">Not registered? 
-            <a href="{{ url_for('auth.register') }}" class="text-blue-400">Create an account</a>
+            <a href="{{ url_for('auth.register') }}" class="text-blue-400">Create a student account</a>
+        </p>
+        <p class="text-muted small">
+            📌 Note: Only students can register. Librarians and admins must log in with existing credentials.
         </p>
     </div>
 </div>
